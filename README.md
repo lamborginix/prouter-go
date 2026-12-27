@@ -1,17 +1,15 @@
 # prouter-go
 
-Prompt request router for small AI side projects. A prompt is matched against
-prefix rules from an ini-style file, the longest prefix wins, and the chosen
-handler plus the decision is printed (or appended to a log).
+Prompt request router for small AI side projects. Prefix rules come from an
+ini-style file, the longest match wins, and the decision is printed or appended
+to a log file.
 
     go run . serve --rules routes.ini --log decisions.log
 
-Rules look like this:
+Validate rules without serving anything:
 
-    sum       = summarizer
-    sum:long  = deep_summary
-    code      = codegen
+    go run . check --rules routes.ini
 
-Anything that matches nothing goes to the `fallback` handler.
+Exit codes: 0 ok, 1 bad rules or io error, 2 usage error.
 
 Source: https://github.com/lamborginix/prouter-go
